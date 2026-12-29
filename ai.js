@@ -36,7 +36,15 @@ globalThis.SpadesAI = (() => {
 
   // Return an integer 0..13 (0 = nil).
   function chooseBid(view) {
-    // TODO: evaluate view.hand
+    // If I have no spades, bid nil.
+    if (!view.hand.some((c) => c.suit === "S")) return 0;
+
+    // Easy mode: bid the number of spades in hand, up to 13.
+    for (let bid = 1; bid <= 13; bid++) {
+      if (view.hand.filter((c) => c.suit === "S").length === bid) return bid;
+    }
+
+    // Last resort, pick random.
     return pickRandom([1, 2, 3, 4]);
   }
 
