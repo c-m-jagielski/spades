@@ -1,0 +1,123 @@
+:root {
+  --table: #1d4650;
+  --table-dark: #143640;
+  --line: #3b6670;
+  --text: #f1f6f6;
+  --muted: #b2c9cd;
+  --active: #ffd25e;
+  --card: #fff;
+  --ink: #17242a;
+  --red: #c3202f;
+  --cw: clamp(58px, 8vw, 84px);
+  --ch: calc(var(--cw) * 1.42);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+  background: var(--table); color: var(--text);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+button, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--active); outline-offset: 2px; }
+
+header {
+  display: flex; align-items: center; gap: 12px 24px; padding: 10px 16px;
+  background: var(--table-dark);
+}
+h1 { font-size: 20px; margin: 0; }
+#scores { display: flex; gap: 32px; margin: 0 auto; }
+.team b { font-size: 24px; margin-left: 8px; font-variant-numeric: tabular-nums; }
+.team small { display: block; color: var(--muted); font-size: 13px; }
+#new-game, .actions button, #bids button {
+  min-height: 40px; padding: 0 14px; border-radius: 6px;
+  border: 1px solid var(--line); background: transparent; color: var(--text); white-space: nowrap;
+}
+#new-game:hover, #bids button:hover { background: var(--line); }
+
+#table {
+  flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 14px 16px 8px;
+  display: grid; align-items: center; justify-items: center; gap: 8px;
+  grid-template: "n n n" auto "w c e" 1fr "s s s" auto / 150px 1fr 150px;
+}
+.north { grid-area: n; } .west { grid-area: w; } .east { grid-area: e; } .south { grid-area: s; }
+.seat {
+  text-align: center; padding: 6px 12px; min-width: 104px;
+  border-radius: 8px; border: 2px solid transparent;
+}
+.seat.active { border-color: var(--active); }
+.seat strong { display: block; }
+.seat span { color: var(--muted); font-size: 14px; }
+
+#center { grid-area: c; width: 100%; min-height: calc(var(--ch) * 2 + 24px); display: grid; place-items: center; }
+#trick { position: relative; width: calc(var(--cw) * 3 + 16px); height: calc(var(--ch) * 2 + 12px); }
+#trick .card { position: absolute; }
+#trick .p0 { bottom: 0; left: calc(50% - var(--cw) / 2); }
+#trick .p2 { top: 0; left: calc(50% - var(--cw) / 2); }
+#trick .p1 { left: 0; top: calc(50% - var(--ch) / 2); }
+#trick .p3 { right: 0; top: calc(50% - var(--ch) / 2); }
+#trick .win { box-shadow: 0 0 0 4px var(--active); }
+#trick .fresh { animation: drop .18s ease-out; }
+@keyframes drop { from { opacity: 0; transform: scale(1.12); } }
+
+#bids { text-align: center; }
+#bids p { margin: 0 0 10px; }
+#bids div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 380px; }
+#bids button { min-width: 44px; min-height: 44px; padding: 0 10px; }
+
+#status { text-align: center; margin: 4px 16px; min-height: 1.4em; font-weight: 600; }
+#warning { text-align: center; margin: 4px 16px; color: var(--active); }
+
+.card {
+  display: block; position: relative; width: var(--cw); height: var(--ch); padding: 0;
+  background: var(--card); color: var(--ink);
+  border: 1px solid #93a5a9; border-radius: 7px; font-family: inherit;
+}
+.card.red { color: var(--red); }
+.card .corner {
+  position: absolute; top: 4px; left: 5px; width: 20px; text-align: center;
+  font-size: 18px; line-height: 1.05; font-weight: 700; letter-spacing: -1px;
+}
+.card .pip { position: absolute; right: 8px; bottom: 4px; font-size: calc(var(--cw) * .52); line-height: 1; }
+
+/* Each slot can shrink below the card's width, so the cards overlap to fit. */
+#hand {
+  list-style: none; display: flex; justify-content: center; width: 100%; max-width: 1100px;
+  margin: 0 auto; padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+  min-height: calc(var(--ch) + 32px);
+}
+#hand li { flex: 0 1 calc(var(--cw) + 5px); min-width: 0; }
+#hand li:last-child { flex: 0 0 var(--cw); }
+#hand .card { transition: transform .12s; }
+#hand .card:disabled { cursor: default; }
+#hand.my-turn .card:disabled { background: #a9b9bd; }
+#hand.my-turn .card:enabled { transform: translateY(-8px); }
+#hand.my-turn .card:enabled:hover, #hand.my-turn .card:enabled:focus-visible { transform: translateY(-16px); }
+
+dialog {
+  border: 1px solid var(--line); border-radius: 10px; padding: 22px;
+  background: var(--table-dark); color: var(--text); width: min(440px, calc(100vw - 32px));
+}
+dialog::backdrop { background: rgb(5 20 25 / .6); }
+dialog h2 { margin: 0 0 14px; font-size: 22px; }
+dialog table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+dialog th { font-weight: 400; text-align: left; color: var(--muted); padding: 5px 0; }
+dialog td, dialog thead th { text-align: right; }
+dialog .total > * { border-top: 1px solid var(--line); font-weight: 700; color: var(--text); }
+dialog select { margin-left: 8px; padding: 8px; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin: 20px 0 0; }
+.actions .primary { background: var(--active); border-color: var(--active); color: var(--ink); font-weight: 600; }
+
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; justify-content: space-between; padding: 8px 12px; }
+  #scores { order: 3; width: 100%; justify-content: space-between; gap: 12px; }
+  #table { grid-template-columns: 72px 1fr 72px; padding: 8px; gap: 4px; }
+  .seat { min-width: 0; padding: 4px 6px; }
+  .seat span { font-size: 13px; }
+  #trick { width: calc(var(--cw) * 3 + 4px); }
+  /* Two rows of up to seven, so every card stays a comfortable tap target. */
+  #hand { flex-wrap: wrap; justify-content: flex-start; padding-inline: 12px; row-gap: 12px; min-height: calc(var(--ch) * 2 + 44px); align-content: flex-start; }
+  #hand li, #hand li:last-child { flex: 0 0 calc((100% - var(--cw)) / 6); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

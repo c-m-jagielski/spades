@@ -1,0 +1,52 @@
+/*
+ * >>> YOUR AI GOES HERE <<<
+ *
+ * The game calls these two functions for West (1), North (2, your partner) and
+ * East (3). Right now both are stubs that pick at random.
+ *
+ * Both receive a `view`: only what that seat could legitimately see.
+ *
+ *   me, partner     seat numbers 0..3 (0 = human). Team = seat % 2.
+ *   hand            your remaining cards: [{ id: "AS", suit: "S", rank: 14 }, ...]
+ *                   suit is S H C D, rank is 2..14 (J=11 Q=12 K=13 A=14)
+ *   legal           the subset of hand you may play now (empty while bidding)
+ *   trick           cards on the table, in order: [{ player, card }, ...]
+ *   ledSuit         suit led this trick, or null if you are leading
+ *   winningPlayer   seat currently winning the trick, or null
+ *   spadesBroken    true once any spade has been played this hand
+ *   bids            by seat; null = hasn't bid yet, 0 = nil
+ *   tricks          tricks taken this hand, by seat
+ *   history         finished tricks this hand: [{ plays: [{ player, card }], winner }]
+ *                   (use it for card counting and spotting who is void in a suit)
+ *   scores, bags    by team: [team 0, team 1]
+ *   target          score needed to win
+ *
+ * Either function may return a Promise, so you can move heavy work (e.g. Monte
+ * Carlo) into a Web Worker later without changing the UI.
+ *
+ * SpadesEngine is available here too: makeDeck(), legalCards(), trickWinner()...
+ *
+ * If you return something illegal or throw, the game logs it to the console, shows
+ * a warning, and substitutes a random legal move so you can keep playing.
+ */
+globalThis.SpadesAI = (() => {
+  "use strict";
+
+  const pickRandom = (items) => items[Math.floor(Math.random() * items.length)];
+
+  // Return an integer 0..13 (0 = nil).
+  function chooseBid(view) {
+    // TODO: evaluate view.hand
+    return pickRandom([1, 2, 3, 4]);
+  }
+
+  // Return one of the cards in view.legal.
+  function chooseCard(view) {
+    // TODO: replace with real strategy
+    return pickRandom(view.legal);
+  }
+
+  return { chooseBid, chooseCard };
+})();
+
+if (typeof module !== "undefined") module.exports = globalThis.SpadesAI;

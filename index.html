@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spades</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='100'>♠</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Spades</h1>
+    <div id="scores"></div>
+    <button id="new-game" type="button">New game</button>
+  </header>
+
+  <main id="table">
+    <div class="seat north" id="seat-2"></div>
+    <div class="seat west" id="seat-1"></div>
+    <div class="seat east" id="seat-3"></div>
+    <div id="center"></div>
+    <div class="seat south" id="seat-0"></div>
+  </main>
+
+  <p id="status" role="status"></p>
+  <p id="warning" role="alert" hidden></p>
+  <ul id="hand" aria-label="Your hand"></ul>
+
+  <dialog id="summary" aria-labelledby="summary-title"></dialog>
+
+  <dialog id="setup" aria-labelledby="setup-title">
+    <form method="dialog">
+      <h2 id="setup-title">New game</h2>
+      <label>Play to
+        <select id="target">
+          <option>200</option><option>300</option><option selected>500</option>
+        </select>
+      </label>
+      <p class="actions">
+        <button value="cancel">Cancel</button>
+        <button value="start" class="primary">Deal</button>
+      </p>
+    </form>
+  </dialog>
+
+  <!-- Plain scripts, not modules, so opening the file directly works. -->
+  <script src="engine.js"></script>
+  <script src="ai.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

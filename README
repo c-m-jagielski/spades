@@ -21,7 +21,9 @@
 # (2) 
 
 ### Long Term
-# (1) Add a UI
 #
 
-
+# Web-based from Claude
+## Your AI goes in ai.js, which has two stubs:
+### chooseBid(view) returns 0–13, where 0 is nil. It currently picks a random 1–4, like your old EASY mode.
+### chooseCard(view) returns one of view.legal. It currently picks at random
