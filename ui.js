@@ -138,7 +138,7 @@
     const hadFocus = el.contains(document.activeElement);
     const legal = new Set(E.viewFor(state, HUMAN).legal.map((c) => c.id));
     el.classList.toggle("my-turn", legal.size > 0);
-    el.innerHTML = state.hands[HUMAN].map((c) =>
+    el.innerHTML = E.sortHand(state.hands[HUMAN]).map((c) =>
       `<li><button type="button" class="${cardClass(c)}" data-card="${c.id}" aria-label="${cardLabel(c)}"
         ${legal.has(c.id) ? "" : "disabled"}>${cardFace(c)}</button></li>`).join("");
     // Keep keyboard play going: the clicked card is gone, so refocus on your next turn.

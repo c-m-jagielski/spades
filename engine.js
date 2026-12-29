@@ -46,9 +46,10 @@ globalThis.SpadesEngine = (() => {
     return out;
   }
 
+  // Low to high, spades on the right.
   function sortHand(hand) {
     return hand.slice().sort(
-      (a, b) => SUITS.indexOf(a.suit) - SUITS.indexOf(b.suit) || b.rank - a.rank
+      (a, b) => SUITS.indexOf(b.suit) - SUITS.indexOf(a.suit) || a.rank - b.rank
     );
   }
 
@@ -263,7 +264,7 @@ globalThis.SpadesEngine = (() => {
 
   return {
     RULES, SUITS, rankName, teamOf, partnerOf, nextPlayer,
-    makeDeck, shuffle, legalCards, trickWinner, scoreTeam,
+    makeDeck, shuffle, sortHand, legalCards, trickWinner, scoreTeam,
     newGame, apply, viewFor,
   };
 })();
