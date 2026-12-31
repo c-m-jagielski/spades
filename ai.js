@@ -73,7 +73,27 @@ globalThis.SpadesAI = (() => {
 
   // Return one of the cards in view.legal.
   function chooseCard(view) {
-    // TODO: replace with real strategy
+    // Have I met my bid?
+
+    // Has my partner met their bid?
+
+    // Am I nill?
+
+    // Is my partner nill?
+
+    // Am I leading?
+
+    // Are either of my opponents nill AND they are currently winning the trick? If so, play low to set them.
+
+    // If I'm nill, play low to avoid taking tricks.
+
+    // If my partner is nill, play high to try and take tricks for them.
+
+    // Else; If either of us has met our bid, play low to avoid taking extra tricks.
+
+    // Else I need more tricks to meet my bid, so play high to try to win.
+
+    // Last resort, pick random.
     return pickRandom(view.legal);
   }
 
