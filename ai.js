@@ -2,7 +2,7 @@
  * >>> YOUR AI GOES HERE <<<
  *
  * The game calls these two functions for West (1), North (2, your partner) and
- * East (3). Right now both are stubs that pick at random.
+ * East (3). chooseCard is still a stub that picks at random.
  *
  * Both receive a `view`: only what that seat could legitimately see.
  *
@@ -36,33 +36,39 @@ globalThis.SpadesAI = (() => {
 
   // Return an integer 0..13 (0 = nil).
   function chooseBid(view) {
-    // Keep track of how many to bid...
-    mybid = 0;
+    const spades = view.hand.filter((c) => c.suit === "S");
+
+    // Nil: nothing above a jack, and at most two spades, both 8 or lower.
+    if (
+      view.hand.every((c) => c.rank <= 11) &&
+      spades.length <= 2 &&
+      spades.every((c) => c.rank <= 8)
+    ) return 0;
+
+    // Keep track of how many tricks we expect to take.
+    let mybid = 0;
 
     // For each card in hand, add to mybid based on rank and suit.
-    for (let card of view.hand) {
+    for (const card of view.hand) {
       if (card.suit === "S") {
         // Spades are worth more.
         if (card.rank >= 11) mybid += 0.9; // J, Q, K, A
         else if (card.rank >= 9) mybid += 0.5; // 9, 10
         else if (card.rank >= 6) mybid += 0.2; // 6, 7, 8
-      } else {
-        // Non-spades are worth less.
-        if (card.rank >= 13) mybid += 0.5; // K, A
+      } else if (card.rank === 14) {
+        mybid += 0.9;
+      } else if (card.rank === 13) {
+        // A lone king has to be played the first time its suit is led.
+        const alone = view.hand.filter((c) => c.suit === card.suit).length === 1;
+        mybid += alone ? 0.3 : 0.5;
       }
     }
 
-    // Round down to nearest integer.
-    mybid = Math.floor(mybid);
-    return mybid;
-    
-    // Easy mode: bid the number of spades in hand, up to 13.
-    for (let bid = 1; bid <= 13; bid++) {
-      if (view.hand.filter((c) => c.suit === "S").length === bid) return bid;
-    }
+    // Long spades: each one past the third can win late, even a low one.
+    mybid += 0.3 * Math.max(0, spades.length - 3);
 
-    // Last resort, pick random.
-    return pickRandom([1, 2, 3, 4]);
+    // Never return 0 here: that would be an accidental nil.
+    return Math.max(1, Math.round(mybid));
   }
 
   // Return one of the cards in view.legal.
