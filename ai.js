@@ -36,9 +36,26 @@ globalThis.SpadesAI = (() => {
 
   // Return an integer 0..13 (0 = nil).
   function chooseBid(view) {
-    // If I have no spades, bid nil.
-    if (!view.hand.some((c) => c.suit === "S")) return 0;
+    // Keep track of how many to bid...
+    mybid = 0;
 
+    // For each card in hand, add to mybid based on rank and suit.
+    for (let card of view.hand) {
+      if (card.suit === "S") {
+        // Spades are worth more.
+        if (card.rank >= 11) mybid += 0.9; // J, Q, K, A
+        else if (card.rank >= 9) mybid += 0.5; // 9, 10
+        else if (card.rank >= 6) mybid += 0.2; // 6, 7, 8
+      } else {
+        // Non-spades are worth less.
+        if (card.rank >= 13) mybid += 0.5; // K, A
+      }
+    }
+
+    // Round down to nearest integer.
+    mybid = Math.floor(mybid);
+    return mybid;
+    
     // Easy mode: bid the number of spades in hand, up to 13.
     for (let bid = 1; bid <= 13; bid++) {
       if (view.hand.filter((c) => c.suit === "S").length === bid) return bid;
