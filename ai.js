@@ -73,27 +73,59 @@ globalThis.SpadesAI = (() => {
 
   // Return one of the cards in view.legal.
   function chooseCard(view) {
-    // Have I met my bid?
+    // ---------- Facts to work out first ----------
 
-    // Has my partner met their bid?
+    // Am I leading? (view.trick is empty)
 
-    // Am I nill?
+    // Which legal cards would win the trick right now, and which would lose?
+    //   (add each card to view.trick and ask SpadesEngine.trickWinner)
 
-    // Is my partner nill?
+    // Is each nil still alive? (bid 0 AND 0 tricks taken)
+    //   Check me, my partner, and both opponents.
 
-    // Am I leading?
+    // Does my TEAM still need tricks?
+    //   my tricks + partner's tricks < my bid + partner's bid
+    //   Leave out anyone who bid nil: their tricks don't count toward the bid.
 
-    // Are either of my opponents nill AND they are currently winning the trick? If so, play low to set them.
+    // "Lowest" below means lowest rank, but any side card before a spade.
 
-    // If I'm nill, play low to avoid taking tricks.
+    // ---------- Decide: the first case that applies wins ----------
 
-    // If my partner is nill, play high to try and take tricks for them.
+    // 1. My nil is alive: avoid taking the trick.
+    //      Leading: play my lowest card.
+    //      Can lose: play my HIGHEST losing card, to get rid of dangerous cards safely.
+    //      Can only win: play my lowest card and hope someone beats it.
+    //        (Last to play: the trick is mine anyway, so play my highest.)
 
-    // Else; If either of us has met our bid, play low to avoid taking extra tricks.
+    // 2. An opponent's nil is alive and they are winning the trick: make them keep it.
+    //      Can lose: play my lowest losing card.
+    //      Can only win: play my lowest card.
 
-    // Else I need more tricks to meet my bid, so play high to try to win.
+    // 3. My partner's nil is alive and at risk: try to win the trick for them.
+    //      At risk = they are winning it now, or they haven't played yet.
+    //      Leading: play my highest side card.
+    //      Otherwise: win as in case 5, but skip its "partner is winning" check.
+    //      If they have already played and are losing, they're safe: go on to case 4.
 
-    // Last resort, pick random.
+    // 4. I'm leading.
+    //      Team needs tricks: lead a side-suit ace if I have one, otherwise my lowest card.
+    //      Team doesn't: lead my lowest card.
+
+    // 5. Team needs tricks: win, but only if it's worth it.
+    //      Can't win: play my lowest card.
+    //      Partner is winning, and I'm last or they played a K or A:
+    //        play my lowest losing card.
+    //      I'm last to play: play my cheapest winning card.
+    //      Others still to play: play my highest winner in the led suit,
+    //        or if I'm trumping, my lowest winning spade.
+
+    // 6. Team has met its bid: avoid bags.
+    //      Can lose: play my lowest losing card.
+    //      Can only win: play my lowest card.
+
+    // Not covered yet: counting cards from view.history, setting the opponents' bid.
+
+    // Placeholder until the cases above are coded.
     return pickRandom(view.legal);
   }
 
